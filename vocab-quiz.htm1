@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>詞彙情境快測</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --card: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c6660;
+      --line: #e2dfd7;
+      --accent: #2c5e4f;
+      --ok: #1f6f50;
+      --bad: #9e2a2b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 36px 20px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .top a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+    }
+    h1 { margin: 0 0 12px; font-size: 22px; }
+    .opts { display: grid; gap: 10px; margin: 18px 0; }
+    button.opt {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    button.opt:hover { border-color: var(--accent); }
+    .feedback { min-height: 24px; font-weight: 600; margin-bottom: 14px; }
+    .primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a href="./index.html">← 回首頁</a>
+      <span id="score" style="color: var(--muted); font-size: 14px;">得分：0 / 0</span>
+    </div>
+    <div class="panel">
+      <h1 id="q">題目載入中…</h1>
+      <div class="opts" id="opts"></div>
+      <div class="feedback" id="fb"></div>
+      <button class="primary" id="next" style="display:none;">下一題</button>
+    </div>
+  </div>
+
+  <script>
+    const quiz = [
+      {
+        q: "「這家店今天＿＿，我們改天再來吧。」最適合填入哪個詞？",
+        options: ["公休", "公開", "公平"],
+        ans: 0,
+        explain: "「公休」指店家或機構排定的休息日。"
+      },
+      {
+        q: "想請店員幫忙把飲料甜度調低，最自然的是？",
+        options: ["可以幫我做微糖嗎？", "可以幫我做微甜嗎？", "可以幫我做少冰嗎？"],
+        ans: 0,
+        explain: "台灣手搖飲常用「微糖、半糖、無糖」表示甜度。"
+      }
+    ];
+    let i = 0, correct = 0, answered = 0;
+    const render = () => {
+      const item = quiz[i];
+      document.getElementById("q").textContent = `第 ${i + 1} 題：${item.q}`;
+      document.getElementById("fb").textContent = "";
+      document.getElementById("next").style.display = "none";
+      const opts = document.getElementById("opts");
+      opts.innerHTML = "";
+      item.options.forEach((txt, idx) => {
+        const b = document.createElement("button");
+        b.className = "opt";
+        b.textContent = txt;
+        b.onclick = () => {
+          if (b.disabled) return;
+          answered++;
+          const fb = document.getElementById("fb");
+          if (idx === item.ans) {
+            correct++;
+            fb.style.color = "var(--ok)";
+            fb.textContent = "答對了！ " + item.explain;
+          } else {
+            fb.style.color = "var(--bad)";
+            fb.textContent = "再想想：" + item.explain;
+          }
+          document.getElementById("score").textContent = `得分：${correct} / ${answered}`;
+          opts.querySelectorAll("button").forEach(btn => btn.disabled = true);
+          document.getElementById("next").style.display = "inline-block";
+        };
+        opts.appendChild(b);
+      });
+    };
+    document.getElementById("next").onclick = () => {
+      i = (i + 1) % quiz.length;
+      render();
+    };
+    render();
+  </script>
+</body>
+</html>
