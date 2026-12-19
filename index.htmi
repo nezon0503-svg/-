@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>漢字部件拆解卡</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --card: #ffffff;
+      --ink: #1f2421;
+      --muted: #5c6660;
+      --line: #e2dfd7;
+      --accent: #2c5e4f;
+      --accent-soft: #eaf1ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 36px 20px; }
+    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .top a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 14px; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px;
+      text-align: center;
+    }
+    .char { font-size: 84px; line-height: 1.1; font-weight: 700; margin-bottom: 8px; }
+    .pinyin { color: var(--muted); font-size: 18px; margin-bottom: 20px; }
+    .parts {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .chip {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .note { color: var(--ink); font-size: 15px; margin-bottom: 26px; }
+    .actions { display: flex; gap: 12px; justify-content: center; }
+    button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a href="./index.html">← 回首頁</a>
+      <span id="counter" style="color: var(--muted); font-size: 14px;">1 / 3</span>
+    </div>
+    <div class="panel">
+      <div class="char" id="char">休</div>
+      <div class="pinyin" id="pinyin">xiū｜休息</div>
+      <div class="parts" id="parts"></div>
+      <div class="note" id="note">人靠在樹旁乘涼，表示停止工作、放鬆身心。</div>
+      <div class="actions">
+        <button id="prev">上一字</button>
+        <button class="primary" id="next">下一字</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = [
+      { char: "休", pinyin: "xiū｜休息", parts: ["亻（人）", "木（樹）"], note: "人靠在樹旁乘涼，表示停止工作、放鬆身心。" },
+      { char: "明", pinyin: "míng｜明天", parts: ["日（太陽）", "月（月亮）"], note: "日月皆亮，引申為明亮、清楚與次日。" },
+      { char: "森", pinyin: "sēn｜森林", parts: ["木", "木", "木"], note: "多個樹木疊加，呈現茂密成林的意象。" }
+    ];
+    let idx = 0;
+    const render = () => {
+      const c = cards[idx];
+      document.getElementById("char").textContent = c.char;
+      document.getElementById("pinyin").textContent = c.pinyin;
+      document.getElementById("note").textContent = c.note;
+      document.getElementById("counter").textContent = `${idx + 1} / ${cards.length}`;
+      const partsEl = document.getElementById("parts");
+      partsEl.innerHTML = "";
+      c.parts.forEach(p => {
+        const span = document.createElement("span");
+        span.className = "chip";
+        span.textContent = p;
+        partsEl.appendChild(span);
+      });
+    };
+    document.getElementById("prev").onclick = () => { idx = (idx - 1 + cards.length) % cards.length; render(); };
+    document.getElementById("next").onclick = () => { idx = (idx + 1) % cards.length; render(); };
+    render();
+  </script>
+</body>
+</html>
